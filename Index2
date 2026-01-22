@@ -1,0 +1,767 @@
+<html lang="fr" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMetrics - Intelligence Réputationnelle pour Dirigeants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            925: '#0f172a',
+                        }
+                    },
+                    backgroundImage: {
+                        'glow': 'conic-gradient(from 180deg at 50% 50%, #2563eb 0deg, #7c3aed 180deg, #3b82f6 360deg)',
+                        'subtle-grid': 'linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+        .bg-grid {
+            background-size: 4rem 4rem;
+            mask-image: linear-gradient(to bottom, transparent, 5%, black, 95%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, 5%, black, 95%, transparent);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6366f1;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6366f1;
+        }
+        .word-tag {
+            transition: all 0.3s ease;
+        }
+        .word-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: #93c5fd;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-indigo-500/20 selection:text-indigo-900 overflow-x-hidden bg-slate-50 text-slate-600">
+
+    <!-- Global Background Gradients (Enhanced) -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <!-- Top Left - Blue/Violet -->
+        <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full blur-[120px] opacity-40 bg-gradient-to-br from-blue-400 via-indigo-400 to-violet-400 animate-pulse-slow"></div>
+        <!-- Center Right - Cyan/Blue -->
+        <div class="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full blur-[100px] opacity-30 bg-gradient-to-bl from-cyan-300 via-blue-300 to-indigo-300"></div>
+        <!-- Bottom Left - Violet -->
+        <div class="absolute bottom-[10%] left-[10%] w-[30%] h-[40%] rounded-full blur-[90px] opacity-30 bg-violet-300"></div>
+        
+        <div class="absolute top-0 inset-x-0 h-full bg-subtle-grid bg-grid opacity-40 mix-blend-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b backdrop-blur-md border-slate-200/80 bg-white/70">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="w-6 h-6 bg-gradient-to-tr from-blue-500 rounded-lg flex items-center justify-center shadow-md shadow-blue-500/20 to-violet-600">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                </div>
+                <span class="font-semibold tracking-tight text-sm group-hover:opacity-80 transition-opacity text-slate-900">AuraMetrics</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-xs font-medium text-slate-500 transition-colors hover:text-slate-900">Fonctionnalités</a>
+                <a href="#how-it-works" class="text-xs font-medium text-slate-500 transition-colors hover:text-slate-900">Méthodologie</a>
+                <a href="#pricing" class="text-xs font-medium text-slate-500 transition-colors hover:text-slate-900">Tarifs</a>
+                <a href="#faq" class="text-xs font-medium text-slate-500 transition-colors hover:text-slate-900">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden sm:block text-xs font-medium transition-colors text-slate-600 hover:text-slate-900">Connexion</a>
+                <button class="text-xs font-medium px-4 py-2 rounded-full transition-colors shadow-sm bg-slate-900 text-white hover:bg-slate-800">
+                    Créer mon compte
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6">
+        <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+            
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border mb-8 transition-colors cursor-default shadow-sm border-slate-200 bg-white/60 hover:border-slate-300 backdrop-blur-sm">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-blue-400"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                <span class="text-xs font-medium text-slate-600">Données mises à jour en temps réel</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-5xl md:text-7xl font-semibold text-transparent bg-clip-text bg-gradient-to-b tracking-tight leading-[1.1] pb-2 mb-6 from-slate-900 via-slate-800 to-slate-600 drop-shadow-sm">
+                Mesurez votre <br class="hidden md:block"> influence en ligne.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-lg text-slate-500 max-w-xl mx-auto mb-10 leading-relaxed font-light">
+                La plateforme privilégiée des personnalités publiques pour surveiller et protéger leur réputation digitale. Analyses précises, données exploitables, rapports sur-mesure.
+            </p>
+
+            <!-- Input Form Simulation -->
+            <div class="w-full max-w-lg relative group">
+                <div class="absolute -inset-0.5 bg-gradient-to-r rounded-xl opacity-40 group-hover:opacity-60 transition duration-500 blur from-blue-400 to-violet-400"></div>
+                <div class="relative border rounded-xl p-2 flex flex-col sm:flex-row items-center shadow-xl gap-2 bg-white/90 backdrop-blur-sm border-slate-100 shadow-slate-200/50">
+                    <div class="flex-1 flex items-center w-full rounded-lg px-3 border focus-within:border-blue-400 transition-colors bg-slate-50 border-slate-200">
+                        <iconify-icon icon="solar:user-circle-linear" class="text-lg text-slate-400"></iconify-icon>
+                        <input type="text" placeholder="Prénom" class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder-slate-400 px-3 font-light h-10 outline-none text-slate-900">
+                    </div>
+                    <div class="flex-1 flex items-center w-full rounded-lg px-3 border focus-within:border-blue-400 transition-colors bg-slate-50 border-slate-200">
+                        <input type="text" placeholder="Nom" class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder-slate-400 px-3 font-light h-10 outline-none text-slate-900">
+                    </div>
+                    <button class="w-full sm:w-auto text-xs font-medium px-5 h-10 rounded-lg transition-colors whitespace-nowrap flex items-center justify-center gap-2 shadow-lg bg-slate-900 text-white hover:bg-slate-800 shadow-slate-900/20">
+                        Générer mon rapport
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-sm"></iconify-icon>
+                    </button>
+                </div>
+                
+                <!-- Floating Elements simulation -->
+                <div class="absolute -right-16 -top-8 hidden lg:block animate-pulse-slow">
+                    <div class="glass p-3 rounded-lg flex items-center gap-3 transform rotate-6 border shadow-lg border-white/40 shadow-slate-200/50">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center bg-blue-100 text-blue-600">
+                            <iconify-icon icon="solar:chart-2-linear" class="text-lg"></iconify-icon>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Popularité</div>
+                            <div class="text-xs font-semibold text-slate-900">89/100</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -left-32 bottom-4 hidden lg:block animate-pulse-slow" style="animation-delay: 1.5s;">
+                    <div class="glass p-3 rounded-lg flex items-center gap-3 transform -rotate-3 border shadow-lg border-white/40 shadow-slate-200/50">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center bg-green-100 text-green-600">
+                            <iconify-icon icon="solar:smile-circle-linear" class="text-lg"></iconify-icon>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Sentiment</div>
+                            <div class="text-xs font-semibold text-slate-900">Positif (72%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex items-center gap-6 text-xs text-slate-500">
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:shield-check-linear" class="text-emerald-500 text-sm"></iconify-icon> Identité vérifiée</span>
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:lock-keyhole-linear" class="text-emerald-500 text-sm"></iconify-icon> Recherche confidentielle</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Trust / Sources Section -->
+    <section class="border-y border-slate-200 bg-white/50 backdrop-blur-sm relative z-20">
+        <div class="max-w-7xl mx-auto px-6 py-10">
+            <p class="text-center text-xs font-medium mb-8 uppercase tracking-widest text-slate-400">Sources &amp; Canaux Publics Analysés</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-40 grayscale mix-blend-multiply">
+                 <div class="flex items-center gap-2 font-medium text-lg text-slate-600"><iconify-icon icon="solar:global-linear"></iconify-icon> Presse</div>
+                 <div class="flex items-center gap-2 font-medium text-lg text-slate-600"><iconify-icon icon="solar:mention-circle-linear"></iconify-icon> Réseaux Sociaux</div>
+                 <div class="flex items-center gap-2 font-medium text-lg text-slate-600"><iconify-icon icon="solar:document-text-linear"></iconify-icon> Blogs Experts</div>
+                 <div class="flex items-center gap-2 font-medium text-lg text-slate-600"><iconify-icon icon="solar:podcast-linear"></iconify-icon> Podcasts &amp; Médias</div>
+                 <div class="flex items-center gap-2 font-medium text-lg text-slate-600"><iconify-icon icon="solar:database-linear"></iconify-icon> Registres Publics</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Features (Redesigned) -->
+    <section class="pt-24 pr-6 pb-24 pl-6 relative z-10" id="features">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-medium tracking-tight mb-4 text-slate-900">Une vision à 360° de votre empreinte.</h2>
+                <p class="text-slate-500 max-w-lg md:mx-0 mx-auto">Nos algorithmes IA scannent le web en continu pour vous fournir les métriques qui comptent vraiment.</p>
+            </div>
+
+            <!-- Tighter Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Feature 1: Popularity Score (Proportional & Tighter) -->
+                <div class="lg:col-span-2 group relative overflow-hidden rounded-3xl border shadow-sm hover:shadow-lg hover:shadow-blue-500/5 transition-all duration-500 border-slate-200 bg-white/70 backdrop-blur-md">
+                    <!-- Subtle Gradient background inside card -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-white via-transparent to-blue-50/50 opacity-100"></div>
+                    
+                    <div class="relative z-10 p-8 h-full flex flex-col sm:flex-row items-center justify-between gap-8">
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center border mb-5 bg-white shadow-sm border-blue-100 text-blue-600 mx-auto sm:mx-0">
+                                <iconify-icon icon="solar:graph-up-linear" class="text-2xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 tracking-tight text-slate-900">Score de Popularité</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed max-w-sm">Un index de visibilité calculé sur le volume et la portée de vos mentions publiques. Visualisez l'impact de votre communication.</p>
+                        </div>
+                        
+                        <!-- Circular Progress - Compact -->
+                        <div class="relative w-40 h-40 flex-shrink-0 group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 rounded-full bg-blue-500/5 blur-xl"></div>
+                            <svg class="w-full h-full transform -rotate-90 drop-shadow-sm" viewBox="0 0 36 36">
+                                <path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+                                <path class="text-blue-600 drop-shadow-sm" stroke-dasharray="58, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Index</span>
+                                <span class="text-4xl font-bold tracking-tighter text-slate-900">58%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Sentiment Analysis (Balanced) -->
+                <div class="lg:col-span-1 group relative overflow-hidden rounded-3xl border shadow-sm hover:shadow-lg hover:shadow-violet-500/5 transition-all duration-500 border-slate-200 bg-white/70 backdrop-blur-md flex flex-col">
+                    <div class="p-8 flex-1 flex flex-col justify-center">
+                        <div class="flex items-center justify-between mb-6">
+                             <div class="w-10 h-10 rounded-2xl flex items-center justify-center border bg-white shadow-sm border-violet-100 text-violet-600">
+                                <iconify-icon icon="solar:magic-stick-3-linear" class="text-xl"></iconify-icon>
+                            </div>
+                            <span class="px-2 py-1 rounded-full bg-violet-50 text-[10px] font-semibold text-violet-600 uppercase tracking-wide">IA Core</span>
+                        </div>
+                       
+                        <h3 class="text-lg font-medium mb-2 text-slate-900">Analyse de Sentiment</h3>
+                        <p class="text-xs text-slate-500 mb-6">Classification automatique des contenus.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1.5"><span class="text-slate-600 font-medium">Positif</span> <span class="text-slate-900 font-bold">68%</span></div>
+                                <div class="h-2 w-full rounded-full overflow-hidden bg-slate-100 border border-slate-100">
+                                    <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 w-[68%] rounded-full shadow-sm"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1.5"><span class="text-slate-600 font-medium">Négatif</span> <span class="text-slate-900 font-bold">12%</span></div>
+                                <div class="h-2 w-full rounded-full overflow-hidden bg-slate-100 border border-slate-100">
+                                    <div class="h-full bg-gradient-to-r from-red-400 to-red-500 w-[12%] rounded-full shadow-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Keywords & Word Cloud (Redesigned & Premium) -->
+                <div class="lg:col-span-3 group relative overflow-hidden rounded-3xl border shadow-sm hover:shadow-lg transition-all duration-500 border-slate-200 bg-white/60 backdrop-blur-md">
+                    <!-- Subtle noise or pattern background -->
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmM2Y0ZjYiLz4KPC9zdmc+')] opacity-50"></div>
+                    
+                    <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-1/3 flex-shrink-0">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-2xl flex items-center justify-center border bg-white shadow-sm border-emerald-100 text-emerald-600">
+                                    <iconify-icon icon="solar:file-text-linear" class="text-xl"></iconify-icon>
+                                </div>
+                                <h3 class="text-lg font-medium text-slate-900">Nuage de Mots-clés</h3>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                                Visualisez en un coup d'œil les thématiques les plus associées à votre nom. Notre IA extrait les concepts clés de milliers d'articles.
+                            </p>
+                            <button class="flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"> 
+                                <iconify-icon icon="solar:download-linear" class="text-base"></iconify-icon> Export PDF Détaillé
+                            </button>
+                        </div>
+                        
+                        <!-- Premium Tag Cloud Design -->
+                        <div class="w-full md:w-2/3 relative min-h-[220px] rounded-2xl border border-white/50 bg-white/30 p-6 flex flex-wrap justify-center items-center content-center gap-3 shadow-inner">
+                            
+                            <!-- Large Tags (High Frequency) -->
+                            <span class="word-tag cursor-default px-5 py-2.5 rounded-full border border-blue-200 bg-blue-50/80 text-blue-800 text-lg font-semibold shadow-sm backdrop-blur-sm">Leadership</span>
+                            <span class="word-tag cursor-default px-4 py-2 rounded-full border border-slate-200 bg-white/80 text-slate-800 text-base font-medium shadow-sm backdrop-blur-sm">Croissance</span>
+                            
+                            <!-- Medium Tags -->
+                            <span class="word-tag cursor-default px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-slate-700 text-sm font-medium hover:bg-white backdrop-blur-sm">Stratégie</span>
+                            <span class="word-tag cursor-default px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-slate-700 text-sm font-medium hover:bg-white backdrop-blur-sm">Finance</span>
+                            <span class="word-tag cursor-default px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50/50 text-emerald-700 text-sm font-medium hover:bg-emerald-50 backdrop-blur-sm">Innovation</span>
+                            
+                            <!-- Small Tags -->
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">Média</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">International</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">Vision</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-red-100 bg-red-50/30 text-red-600/80 text-xs hover:text-red-600 hover:border-red-200">Crise</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">Nomination</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">Communication</span>
+                            <span class="word-tag cursor-default px-2.5 py-1 rounded-full border border-slate-100 bg-white/40 text-slate-500 text-xs hover:text-slate-700 hover:border-slate-300">Tech</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 border-t border-slate-200 bg-slate-50/50 backdrop-blur-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-slate-900">Comment ça marche ?</h2>
+                <p class="text-sm text-slate-500 mt-2">Votre audit complet en 3 étapes sécurisées.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Line connector for desktop -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-gradient-to-r from-transparent to-transparent z-0 via-slate-200"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-2xl border flex items-center justify-center mb-6 shadow-md bg-white border-slate-200">
+                        <iconify-icon icon="solar:shield-user-linear" class="text-3xl text-blue-600"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2 text-slate-900">1. Vérification d'identité</h3>
+                    <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                        Protocole anti-fraude. Vous ne pouvez rechercher que votre propre profil pour garantir la confidentialité.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-2xl border flex items-center justify-center mb-6 shadow-md bg-white border-slate-200">
+                        <iconify-icon icon="solar:radar-2-linear" class="text-3xl text-violet-600"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2 text-slate-900">2. Collecte &amp; Analyse</h3>
+                    <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                        Notre IA scanne des millions de sources (articles, social, web) pour extraire chaque mention pertinente.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-2xl border flex items-center justify-center mb-6 shadow-md bg-white border-slate-200">
+                        <iconify-icon icon="solar:chart-square-linear" class="text-3xl text-emerald-600"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2 text-slate-900">3. Tableau de Bord &amp; PDF</h3>
+                    <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                        Accédez à votre score, l'analyse de sentiment et exportez votre rapport détaillé instantanément.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview / Configurator Section -->
+    <section class="py-24 border-t border-slate-200 bg-white/60 backdrop-blur-sm relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Controls / Info -->
+                <div class="space-y-8">
+                    <h2 class="text-3xl font-medium tracking-tight text-slate-900">Monitoring multi-plateformes</h2>
+                    <p class="text-slate-500 leading-relaxed">
+                        Suivez en temps réel toutes vos mentions sur les réseaux sociaux.
+                    </p>
+
+                    <div class="space-y-6 pt-4">
+                        <!-- Control 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-medium text-slate-700">Période</label>
+                                <span class="text-xs text-slate-500">24 Mois</span>
+                            </div>
+                            <div class="h-2 rounded-full overflow-hidden cursor-pointer group bg-slate-100">
+                                <div class="h-full w-[80%] rounded-full relative bg-blue-600">
+                                    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full shadow-lg ring-1 bg-white ring-slate-200"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Control 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-medium text-slate-700">Sensibilité sémantique</label>
+                                <span class="text-xs text-slate-500">Haute</span>
+                            </div>
+                            <div class="h-2 rounded-full overflow-hidden cursor-pointer bg-slate-100">
+                                <div class="h-full bg-violet-500 w-[60%] rounded-full relative"></div>
+                            </div>
+                        </div>
+
+                        <!-- Toggle -->
+                        <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="solar:bell-bing-linear" class="text-slate-500 text-lg"></iconify-icon>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-900">Alertes Négatives</div>
+                                    <div class="text-[10px] text-slate-500">Notification immédiate en cas de bad buzz.</div>
+                                </div>
+                            </div>
+                            <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" id="toggle" checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full border-4 appearance-none cursor-pointer transition-all duration-300 checked:border-blue-500 bg-white border-slate-200">
+                                <label for="toggle" class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer bg-slate-200"></label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="text-sm font-medium transition-colors flex items-center gap-2 text-slate-900 hover:text-blue-600">
+                        Voir une démo du dashboard <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Dashboard Mockup Card -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r rounded-2xl blur opacity-40 group-hover:opacity-60 transition duration-500 from-blue-200 to-violet-200"></div>
+                    <div class="relative rounded-xl border overflow-hidden flex flex-col shadow-xl bg-white border-slate-200">
+                        <!-- Header Mock -->
+                        <div class="border-b p-4 flex items-center justify-between border-slate-200 bg-slate-50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br flex items-center justify-center text-xs font-bold from-slate-200 to-slate-300 text-slate-700">JD</div>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-900">Jean Dupont</div>
+                                    <div class="text-[10px] text-slate-500">Dernière mise à jour : 14 min</div>
+                                </div>
+                            </div>
+                            <button class="text-[10px] border px-2 py-1 rounded transition-colors shadow-sm bg-white border-slate-200 hover:bg-slate-50 text-slate-700">Exporter PDF</button>
+                        </div>
+                        
+                        <!-- Content Mock -->
+                        <div class="p-6 grid grid-cols-2 gap-4 bg-slate-50/50">
+                            <!-- Card 1 -->
+                            <div class="col-span-1 rounded-lg border p-4 shadow-sm border-slate-200 bg-white">
+                                <div class="text-[10px] mb-1 text-slate-400">Popularité</div>
+                                <div class="text-2xl font-semibold text-slate-900">84<span class="text-xs font-normal text-slate-400">/100</span></div>
+                                <div class="mt-2 h-1 rounded-full overflow-hidden bg-slate-100">
+                                    <div class="h-full bg-blue-500 w-[84%]"></div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="col-span-1 rounded-lg border p-4 shadow-sm border-slate-200 bg-white">
+                                <div class="text-[10px] mb-1 text-slate-400">Sentiment Global</div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-lg font-medium text-emerald-500">Positif</span>
+                                </div>
+                                <div class="mt-2 text-[10px] text-slate-500">+12% vs mois dernier</div>
+                            </div>
+                            <!-- Card 3 (Full width) -->
+                            <div class="col-span-2 rounded-lg border p-4 shadow-sm border-slate-200 bg-white">
+                                <div class="text-[10px] mb-3 text-slate-400">Dernières Mentions</div>
+                                <div class="space-y-3">
+                                    <div class="flex gap-3 items-center">
+                                        <div class="w-6 h-6 rounded flex-shrink-0 bg-slate-100"></div>
+                                        <div class="min-w-0 flex-1">
+                                            <div class="h-1.5 rounded w-3/4 mb-1.5 bg-slate-200"></div>
+                                            <div class="h-1.5 rounded w-1/2 bg-slate-100"></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 items-center">
+                                        <div class="w-6 h-6 rounded flex-shrink-0 bg-slate-100"></div>
+                                        <div class="min-w-0 flex-1">
+                                            <div class="h-1.5 rounded w-2/3 mb-1.5 bg-slate-200"></div>
+                                            <div class="h-1.5 rounded w-1/3 bg-slate-100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-6 border-t bg-slate-50 border-slate-200 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-medium mb-4 text-slate-900">Tarifs</h2>
+                <p class="text-slate-500 text-sm">Investissez dans la maîtrise de votre image.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Plan 1: Free -->
+                <div class="glass p-8 rounded-3xl flex flex-col bg-white">
+                    <div class="mb-4 text-xs font-medium text-slate-500">Découverte</div>
+                    <div class="text-3xl font-semibold mb-2 text-slate-900">Gratuit</div>
+                    <p class="text-xs text-slate-500 mb-8 h-10">Aperçu de votre profil</p>
+                    
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                            <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                            Analyse de la réputation en ligne
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                            <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                            Score de popularité
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                             <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                             Analyse de sentiment
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                             <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                             Tracking multi-plateformes
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                             <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                             Alertes en temps réel
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                             <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                             Export PDF
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-400">
+                             <iconify-icon icon="solar:close-square-linear" class="text-slate-300"></iconify-icon>
+                             Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full font-medium py-2.5 rounded-xl transition-colors text-xs border bg-slate-100 text-slate-900 hover:bg-slate-200 border-slate-200">
+                        Essayer maintenant
+                    </button>
+                </div>
+
+                <!-- Plan 2: Monthly -->
+                <div class="glass p-8 rounded-3xl flex flex-col relative bg-white">
+                    <div class="mb-4 text-xs font-medium text-slate-500">Mensuel</div>
+                    <div class="text-3xl font-semibold mb-2 text-slate-900">259€<span class="text-xs text-slate-500 font-normal"> HT / mois</span></div>
+                    <p class="text-xs text-slate-500 mb-8 h-10">Accès complet au monitoring + rapports + export PDF.</p>
+                    
+                    <ul class="space-y-3 mb-8 flex-1">
+                         <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Analyse de la réputation en ligne
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Score de popularité
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Analyse de sentiment
+                        </li>
+                         <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Tracking multi-plateformes
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Alertes en temps réel
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Export PDF
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-500"></iconify-icon>
+                            Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full font-medium py-2.5 rounded-xl transition-colors text-xs bg-slate-900 text-white hover:bg-slate-800">
+                        Choisir l'offre mensuelle
+                    </button>
+                </div>
+
+                <!-- Plan 3: Annual -->
+                <div class="glass-strong p-8 rounded-3xl flex flex-col relative overflow-hidden bg-white">
+                    <div class="absolute top-0 right-0 text-[10px] font-bold px-3 py-1 rounded-bl-xl bg-blue-600 text-white">Meilleure offre</div>
+                    <div class="mb-4 text-xs font-medium text-blue-600">Annuel</div>
+                    <div class="text-3xl font-semibold mb-2 text-slate-900">216€<span class="text-xs text-slate-500 font-normal"> HT / mois</span></div>
+                    <p class="text-xs text-slate-500 mb-8 h-10">Facturé annuellement (2 mois offerts). L'outil complet.</p>
+                    
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Analyse de la réputation en ligne
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Score de popularité
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Analyse de sentiment
+                        </li>
+                         <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Tracking multi-plateformes
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Alertes en temps réel
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Export PDF
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-700">
+                            <iconify-icon icon="solar:check-circle-bold" class="text-blue-600"></iconify-icon>
+                            Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r font-medium py-2.5 rounded-xl hover:opacity-90 transition-opacity text-xs shadow-lg shadow-blue-500/20 from-blue-600 to-violet-600 text-white">
+                        Choisir l'offre annuelle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 px-6 border-t bg-white/70 backdrop-blur-sm border-slate-200 relative z-10">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-medium mb-10 text-center text-slate-900">Questions Fréquentes</h2>
+            
+            <div class="space-y-6">
+                <!-- Q1 -->
+                <div class="border-b pb-6 border-slate-200">
+                    <h3 class="text-sm font-medium mb-2 flex items-center gap-2 text-slate-900">
+                        <iconify-icon icon="solar:question-circle-linear" class="text-slate-400"></iconify-icon>
+                        Comment garantissez-vous que je suis la seule personne à me rechercher ?
+                    </h3>
+                    <p class="text-xs text-slate-500 pl-6 leading-relaxed">
+                        Nous utilisons un protocole de vérification d'identité strict (envoi de pièce d'identité ou vérification professionnelle) avant de débloquer le rapport complet, empêchant ainsi l'espionnage de tiers.
+                    </p>
+                </div>
+                <!-- Q2 -->
+                <div class="border-b pb-6 border-slate-200">
+                    <h3 class="text-sm font-medium mb-2 flex items-center gap-2 text-slate-900">
+                        <iconify-icon icon="solar:refresh-circle-linear" class="text-slate-400"></iconify-icon>
+                        À quelle fréquence les données sont-elles mises à jour ?
+                    </h3>
+                    <p class="text-xs text-slate-500 pl-6 leading-relaxed">
+                        Le tableau de bord est rafraîchi en continu pour les sources majeures (presse, Twitter/X) et toutes les 24h pour les blogs et forums spécialisés.
+                    </p>
+                </div>
+                 <!-- Q3 -->
+                <div class="border-b pb-6 border-slate-200">
+                    <h3 class="text-sm font-medium mb-2 flex items-center gap-2 text-slate-900">
+                        <iconify-icon icon="solar:graph-new-linear" class="text-slate-400"></iconify-icon>
+                        Que signifie le "Score de Popularité" ?
+                    </h3>
+                    <p class="text-xs text-slate-500 pl-6 leading-relaxed">
+                        C'est un index propriétaire calculé sur 100 points, prenant en compte le volume de mentions, l'autorité des domaines qui vous citent et la portée estimée de ces contenus.
+                    </p>
+                </div>
+                <!-- Q4 -->
+                <div class="pb-6">
+                    <h3 class="text-sm font-medium mb-2 flex items-center gap-2 text-slate-900">
+                        <iconify-icon icon="solar:document-add-linear" class="text-slate-400"></iconify-icon>
+                        Puis-je exporter les données pour mon équipe Com ?
+                    </h3>
+                    <p class="text-xs text-slate-500 pl-6 leading-relaxed">
+                        Oui, vous pouvez générer un rapport PDF professionnel en un clic, incluant les graphiques d'évolution et la liste des mentions clés.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6 relative overflow-hidden bg-slate-50">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[100px] bg-blue-200/40"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto rounded-3xl border backdrop-blur-sm p-12 text-center overflow-hidden shadow-xl border-slate-200 bg-white/60">
+             <!-- Decorative glowing border top -->
+             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent to-transparent via-blue-400"></div>
+
+            <h2 class="text-3xl md:text-5xl font-medium tracking-tight mb-6 text-slate-900">Mesurez votre influence en ligne</h2>
+            <p class="text-slate-500 mb-10 max-w-lg mx-auto">Rejoignez les personnalités qui maîtrisent leur narratif digital.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="px-8 py-3 rounded-full font-medium transition-colors w-full sm:w-auto shadow-lg bg-slate-900 text-white hover:bg-slate-800 shadow-slate-900/20">
+                    Découvrir gratuitement
+                </button>
+                <button class="px-8 py-3 rounded-full font-medium border transition-colors w-full sm:w-auto flex items-center justify-center gap-2 text-slate-900 border-slate-200 hover:bg-slate-50 bg-white">
+                    <iconify-icon icon="solar:play-circle-linear" class="text-lg"></iconify-icon> Voir une démo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t pt-16 pb-8 px-6 border-slate-200 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-16">
+            <div class="col-span-2 lg:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-5 h-5 rounded-md bg-slate-900"></div>
+                    <span class="font-medium text-sm text-slate-900">AuraMetrics</span>
+                </div>
+                <p class="text-xs text-slate-500 max-w-xs">
+                    La référence en matière de monitoring réputationnel pour les décideurs. Données précises, confidentialité absolue.
+                </p>
+            </div>
+            
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-medium mb-1 text-slate-900">Produit</h4>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Fonctionnalités</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Sécurité</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Tarifs</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Mises à jour</a>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-medium mb-1 text-slate-900">Ressources</h4>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Documentation</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Guide Réputation</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Support</a>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-medium mb-1 text-slate-900">Entreprise</h4>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">À propos</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Blog</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Carrières</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Légal</a>
+            </div>
+            
+             <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-medium mb-1 text-slate-900">Social</h4>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">Twitter / X</a>
+                <a href="#" class="text-xs text-slate-500 transition-colors hover:text-slate-900">LinkedIn</a>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between pt-8 border-t border-slate-200">
+            <p class="text-[10px] text-slate-500">© 2024 AuraMetrics Inc. Tous droits réservés.</p>
+            <div class="flex items-center gap-6 mt-4 md:mt-0">
+                <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-[10px] text-slate-500">Systèmes opérationnels</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body></html>
